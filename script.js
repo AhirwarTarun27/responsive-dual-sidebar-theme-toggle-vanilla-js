@@ -11,6 +11,7 @@ const panels = document.querySelectorAll('.panel');
 document.addEventListener('DOMContentLoaded', function () {
   initializeSidebar();
   initializeTheme();
+  initializeSearchWithFallback();
 });
 
 // Initialize sidebar state
@@ -201,7 +202,7 @@ function updateCollapsedIcons(panelName) {
     ],
   };
 
-  const newIcons = panelIcons[panelName] || [];
+  const newIcons = panelIcons[panelName].reverse() || [];
 
   // Animate existing icons out
   existingDynamicIcons.forEach((icon, index) => {
@@ -374,28 +375,68 @@ window.addEventListener('resize', function () {
 });
 
 // Search functionality
-document.addEventListener('DOMContentLoaded', function () {
+// Enhanced search functionality with fallback
+function initializeSearchWithFallback() {
   const searchInputs = document.querySelectorAll('.search-input');
 
   searchInputs.forEach((input) => {
     input.addEventListener('input', function (e) {
-      const searchTerm = e.target.value.toLowerCase();
+      const searchTerm = e.target.value.toLowerCase().trim();
       const panel = e.target.closest('.panel');
       const navItems = panel.querySelectorAll('.nav-item');
+      const secondaryContent = panel.querySelector('.secondary-content');
+
+      let visibleItems = 0;
+
+      // Remove existing no-results message
+      const existingNoResults = panel.querySelector('.no-results');
+      if (existingNoResults) {
+        existingNoResults.remove();
+      }
 
       navItems.forEach((item) => {
         const link = item.querySelector('.nav-link');
         const text = link.textContent.toLowerCase();
 
-        if (text.includes(searchTerm)) {
+        // Also check sub-menu items
+        const subMenuLinks = item.querySelectorAll('.sub-menu .nav-link');
+        let hasVisibleSubItems = false;
+
+        subMenuLinks.forEach((subLink) => {
+          const subText = subLink.textContent.toLowerCase();
+          if (subText.includes(searchTerm)) {
+            hasVisibleSubItems = true;
+          }
+        });
+
+        if (
+          text.includes(searchTerm) ||
+          hasVisibleSubItems ||
+          searchTerm === ''
+        ) {
           item.style.display = 'block';
+          visibleItems++;
         } else {
           item.style.display = 'none';
         }
       });
+
+      // Show no results message if nothing found and search term exists
+      if (visibleItems === 0 && searchTerm !== '') {
+        const noResultsHTML = `
+                    <div class="no-results">
+                        <svg class="no-results-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <div class="no-results-title">No results found</div>
+                        <div class="no-results-message">Try adjusting your search terms or browse the available options</div>
+                    </div>
+                `;
+        secondaryContent.insertAdjacentHTML('beforeend', noResultsHTML);
+      }
     });
   });
-});
+}
 
 // Smooth scroll for nav links (if they were actual page anchors)
 document.querySelectorAll('.nav-link').forEach((link) => {
