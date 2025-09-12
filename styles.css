@@ -156,16 +156,32 @@ button {
 }
 
 .secondary-sidebar.expanded {
-  width: 280px;
+  width: 320px;
 }
 
 .secondary-sidebar-content {
-  width: 280px;
+  width: 320px;
   height: 100%;
   display: flex;
   flex-direction: column;
   opacity: 0;
   transition: opacity 0.2s ease-in-out 0.1s;
+}
+
+.secondary-sidebar.expanded:not(.collapsed) ~ .main-content {
+  margin-left: 380px;
+}
+
+.secondary-sidebar.collapsed {
+  width: 60px;
+}
+
+.secondary-sidebar.collapsed .secondary-sidebar-content {
+  width: 60px;
+}
+
+.secondary-sidebar.collapsed ~ .main-content {
+  margin-left: 120px;
 }
 
 .secondary-sidebar.expanded .secondary-sidebar-content {
@@ -593,20 +609,8 @@ button {
 .main-content {
   margin-left: 60px;
   padding: 20px;
-  transition: var(--transition);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 100vh;
-}
-
-.secondary-sidebar.collapsed {
-  width: 60px;
-}
-
-.secondary-sidebar.collapsed .secondary-sidebar-content {
-  width: 60px;
-}
-
-.secondary-sidebar.collapsed ~ .main-content {
-  margin-left: 120px; /* 60px primary + 60px collapsed secondary */
 }
 
 /* Theme toggle in primary sidebar */
@@ -638,11 +642,15 @@ button {
 
 /* Responsive */
 @media (max-width: 768px) {
-  .secondary-sidebar.collapsed {
-    width: 0;
+  .main-content {
+    margin-left: 60px;
+  }
+
+  .secondary-sidebar.expanded:not(.collapsed) ~ .main-content {
+    margin-left: 60px; /* Don't shift on mobile when expanded */
   }
 
   .secondary-sidebar.collapsed ~ .main-content {
-    margin-left: 60px;
+    margin-left: 60px; /* Same as default on mobile */
   }
 }
