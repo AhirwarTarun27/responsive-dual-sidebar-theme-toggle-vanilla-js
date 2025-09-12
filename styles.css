@@ -132,7 +132,6 @@ button {
   justify-content: center;
   color: var(--text-primary);
   border-radius: 8px;
-  /* background: var(--active-bg); */
 }
 
 .primary-nav-logo svg {
@@ -191,7 +190,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: 13px 20px;
   border-bottom: 1px solid var(--border-color);
   min-height: 60px;
 }
@@ -452,25 +451,15 @@ button {
     opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 } */
 
-/* Animation states for collapsed items */
-.collapsed-item.moving-up {
-  transform: translateY(-8px);
-}
-
-.collapsed-item.moving-down {
-  transform: translateY(8px);
-}
-
+/* Simple fade helpers for collapsed items */
 .collapsed-item.fade-out {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.95);
 }
-
 .collapsed-item.fade-in {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.95);
 }
-
 .collapsed-item.fade-in.show {
   opacity: 1;
   transform: scale(1);
@@ -528,8 +517,8 @@ button {
 
 /* Expand toggle button */
 .expand-toggle-btn {
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
   background: transparent;
   border: none;
   cursor: pointer;
