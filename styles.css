@@ -108,6 +108,29 @@ body {
   fill: currentColor;
 }
 
+.logo-item {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.primary-nav-logo {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  border-radius: 8px;
+  /* background: var(--active-bg); */
+}
+
+.primary-nav-logo svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
 /* Secondary Sidebar - Expands with content */
 .secondary-sidebar {
   position: fixed;
@@ -138,6 +161,18 @@ body {
 
 .secondary-sidebar.expanded .secondary-sidebar-content {
   opacity: 1;
+}
+
+.secondary-sidebar.collapsed .secondary-content {
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+  pointer-events: none;
+}
+
+.secondary-sidebar.expanded:not(.collapsed) .secondary-content {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out 0.1s;
+  pointer-events: auto;
 }
 
 .secondary-header {
@@ -341,6 +376,30 @@ body {
   align-items: center;
   opacity: 0;
   transition: opacity 0.2s ease-in-out 0.1s;
+  position: relative;
+}
+
+.collapsed-item {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 2px 0;
+  transform: translateX(220px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.secondary-sidebar.collapsed .collapsed-item {
+  transform: translateX(0);
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+
+.secondary-sidebar:not(.collapsed) .collapsed-item {
+  transform: translateX(220px);
+  opacity: 0;
+  transition-delay: 0s;
 }
 
 .secondary-sidebar.collapsed {
@@ -362,7 +421,7 @@ body {
   pointer-events: none;
 }
 
-.collapsed-item {
+/* .collapsed-item {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -370,7 +429,7 @@ body {
   transform: translateY(0);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+} */
 
 /* Animation states for collapsed items */
 .collapsed-item.moving-up {
@@ -500,37 +559,18 @@ body {
   color: var(--text-secondary);
 }
 
-.quick-actions {
-  padding: 0 20px 16px;
-}
-
-.action-button {
+.action-button.nav-link {
+  background: transparent;
+  border: none;
   width: 100%;
-  padding: 8px 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.action-button.nav-link:hover {
   background: var(--hover-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: var(--transition);
+  color: var(--text-hover);
 }
-
-.action-button:hover {
-  background: var(--active-bg);
-}
-
-.action-button svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-}
-
 /* Panel visibility */
 .panel {
   display: none;

@@ -45,14 +45,32 @@ function toggleSidebarState() {
 
 function collapseSidebar() {
   isSecondaryCollapsed = true;
-  isSecondaryExpanded = true; // Keep it expanded but in collapsed view
+  isSecondaryExpanded = true;
+
+  // Start the transition
   secondarySidebar.classList.add('collapsed');
   secondarySidebar.classList.add('expanded');
+
+  // Stagger the icon animations
+  const collapsedItems = document.querySelectorAll('.collapsed-item');
+  collapsedItems.forEach((item, index) => {
+    setTimeout(() => {
+      item.style.transitionDelay = `${index * 0.05}s`;
+    }, 200);
+  });
+
   updateAriaAttributes();
 }
 
 function expandSidebar() {
   isSecondaryCollapsed = false;
+
+  // Reset transitions for expand
+  const collapsedItems = document.querySelectorAll('.collapsed-item');
+  collapsedItems.forEach((item) => {
+    item.style.transitionDelay = '0s';
+  });
+
   secondarySidebar.classList.remove('collapsed');
   updateAriaAttributes();
 }
