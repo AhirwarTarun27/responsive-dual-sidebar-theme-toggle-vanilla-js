@@ -35,8 +35,8 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
   background: var(--bg-secondary);
   color: var(--text-primary);
   transition: var(--transition);
@@ -173,6 +173,8 @@ body {
   opacity: 1;
   transition: opacity 0.2s ease-in-out 0.1s;
   pointer-events: auto;
+  visibility: visible;
+  max-height: 87vh;
 }
 
 .secondary-header {
@@ -419,6 +421,7 @@ body {
 .secondary-sidebar.collapsed .expanded-content {
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
 }
 
 /* .collapsed-item {
