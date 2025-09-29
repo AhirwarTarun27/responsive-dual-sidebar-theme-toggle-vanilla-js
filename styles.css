@@ -454,7 +454,7 @@ button {
 .secondary-sidebar.collapsed .expanded-content {
   opacity: 0;
   pointer-events: none;
-  visibility: hidden;
+  display: none;
 }
 
 /* .collapsed-item {
